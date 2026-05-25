@@ -1,0 +1,27 @@
+local utils = require "lib.utils"
+
+local class = {}
+
+--[[
+    Function to generate a class.
+]]
+function class.Class( obj )
+    local init = obj.__init or function(self, ...) return self end
+    obj.__init = nil
+    setmetatable(
+        obj,
+        merge(
+            getmetatable(obj),
+            {
+                __call = function(self, ...)
+                    return init(self, ...)
+                end,
+                __metatable = "",
+                __name = "Class"
+            }
+        )
+    )
+    return obj
+end
+
+return class
