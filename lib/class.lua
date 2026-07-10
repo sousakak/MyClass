@@ -10,7 +10,7 @@ function class.Class( obj )
     obj.__init = nil
     setmetatable(
         obj,
-        merge(
+        utils.merge(
             getmetatable(obj),
             {
                 __call = function(self, ...)

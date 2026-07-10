@@ -5,4 +5,4 @@ A lightweight library to implement simple classes in your lua script.
 ```lua
 class.Class( obj ) -> Class
 ```
-* ```obj```: An object which has all class methods and proparties. You can define initializer function by using ```__init``` key.
+* ```obj```: An object which has all class methods and properties. You can define initializer function by using ```__init``` key. Please note that ```__init``` function should return `self`.
