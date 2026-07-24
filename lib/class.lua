@@ -6,6 +6,7 @@ local class = {}
     Function to generate a class.
 ]]
 function class.Class( obj )
+    obj = utils.deepCopy( obj )
     local init = obj.__init or function(self, ...) return self end
     obj.__init = nil
     setmetatable(
@@ -14,7 +15,7 @@ function class.Class( obj )
             getmetatable(obj),
             {
                 __call = function(self, ...)
-                    return init(self, ...)
+                    return utils.deepCopy( init(self, ...) )
                 end,
                 __metatable = "",
                 __name = "Class"

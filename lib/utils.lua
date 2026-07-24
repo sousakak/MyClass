@@ -11,4 +11,18 @@ function utils.merge(...)
     return r
 end
 
+function utils.deepCopy(origin)
+    if type(origin) ~= "table" then return origin end
+    local copy = {}
+    local metatable = {}
+    for k, v in pairs(origin) do
+        copy[k] = deepCopy(v)
+    end
+    for k, v in pairs(getmetatable(origin)) do
+        metatable[k] = deepCopy(v)
+    end
+    setmetatable( copy, metatable )
+    return copy
+end
+
 return utils
