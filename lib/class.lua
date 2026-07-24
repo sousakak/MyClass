@@ -15,7 +15,7 @@ function class.Class( obj )
             getmetatable(obj),
             {
                 __call = function(self, ...)
-                    return utils.deepCopy( init(self, ...) )
+                    return init( utils.deepCopy(self), ... )
                 end,
                 __metatable = "",
                 __name = "Class"

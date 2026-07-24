@@ -18,8 +18,11 @@ function utils.deepCopy(origin)
     for k, v in pairs(origin) do
         copy[k] = utils.deepCopy(v)
     end
-    for k, v in pairs(getmetatable(origin)) do
-        metatable[k] = utils.deepCopy(v)
+    local originMt = getmetatable(origin)
+    if type(mt) == "table" then
+        for k, v in pairs(getmetatable(origin)) do
+            metatable[k] = utils.deepCopy(v)
+        end
     end
     setmetatable( copy, metatable )
     return copy
