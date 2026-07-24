@@ -16,10 +16,10 @@ function utils.deepCopy(origin)
     local copy = {}
     local metatable = {}
     for k, v in pairs(origin) do
-        copy[k] = deepCopy(v)
+        copy[k] = utils.deepCopy(v)
     end
     for k, v in pairs(getmetatable(origin)) do
-        metatable[k] = deepCopy(v)
+        metatable[k] = utils.deepCopy(v)
     end
     setmetatable( copy, metatable )
     return copy
