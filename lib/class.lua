@@ -18,7 +18,7 @@ function class.Class( obj )
                     return init( utils.deepCopy(self), ... )
                 end,
                 __metatable = "",
-                __name = "Class"
+                __name = obj.__name or "Class"
             }
         )
     )
